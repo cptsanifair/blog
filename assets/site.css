@@ -1,0 +1,29 @@
+/* Own styles of the blog, loaded after lib/markdown-pages/assets/user-styles.css */
+
+header .mdp-menu-main {
+    justify-content: center;
+}
+
+#light-toggle {
+    padding: 0 0.4rem;
+    margin: 0;
+    font-size: inherit;
+    line-height: 1.4;
+    width: auto;
+}
+
+.post-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.post-list li {
+    list-style: none;
+}
+
+.post-list time {
+    display: inline-block;
+    min-width: 6.5em;
+    color: var(--pico-muted-color);
+    font-variant-numeric: tabular-nums;
+}

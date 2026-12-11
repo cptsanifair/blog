@@ -1,0 +1,3 @@
+[submodule "lib/markdown-pages"]
+	path = lib/markdown-pages
+	url = git@github.com:cptsanifair/markdown-pages.js.git

@@ -1,0 +1,6 @@
+{
+	"main": [
+		{ "title": "Start", "href": "." },
+		{ "title": "Quelltext", "href": "https://github.com/cptsanifair/blog" }
+	]
+}
