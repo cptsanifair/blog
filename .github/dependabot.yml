@@ -1,4 +1,4 @@
-# - gitsubmodule: moves lib/markdown-pages to the latest commit of the fork
+# - gitsubmodule (daily): moves lib/markdown-pages to the latest commit of the fork
 #   cptsanifair/markdown-pages.js.
 # - github-actions: keeps the actions in .github/workflows/ up to date.
 version: 2
@@ -6,8 +6,9 @@ updates:
   - package-ecosystem: gitsubmodule
     directory: /
     schedule:
-      interval: weekly
-      day: tuesday
+      interval: daily
+      time: "06:00"
+      timezone: Europe/Berlin
     allow:
       - dependency-name: lib/markdown-pages
     commit-message:

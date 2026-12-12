@@ -33,4 +33,4 @@ python -m http.server -d _site
 
 ## Aktualisierungen
 
-Dependabot ([dependabot.yml](.github/dependabot.yml)) öffnet wöchentlich Pull Requests für `lib/markdown-pages` und die GitHub Actions. Der Fork selbst wird täglich mit upstream synchronisiert.
+Dependabot ([dependabot.yml](.github/dependabot.yml)) öffnet Pull Requests für `lib/markdown-pages` (täglich) und die GitHub Actions (wöchentlich). Der Fork selbst wird täglich mit upstream synchronisiert.
