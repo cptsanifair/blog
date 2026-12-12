@@ -34,3 +34,5 @@ python -m http.server -d _site
 ## Aktualisierungen
 
 Dependabot ([dependabot.yml](.github/dependabot.yml)) öffnet Pull Requests für `lib/markdown-pages` (täglich) und die GitHub Actions (wöchentlich). Der Fork selbst wird täglich mit upstream synchronisiert.
+
+Pull Requests werden gebaut, aber nicht veröffentlicht. Dependabot-PRs für `lib/markdown-pages` und Actions-Updates ohne Major-Sprung merged der Workflow automatisch, sobald der Build grün ist, und stößt danach das Deployment an. Major-Updates der Actions bleiben zur Prüfung offen.

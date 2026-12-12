@@ -1,17 +1,23 @@
 # Builds the blog (scripts/build.mjs) and deploys it to GitHub Pages.
 # Only the markdown-pages.js submodule is fetched.
+#
+# Pull requests are built but not deployed. Dependabot pull requests for
+# lib/markdown-pages, and non-major GitHub Actions updates, are merged
+# automatically once the build is green. A merge made with GITHUB_TOKEN does
+# not trigger the push event, so the merge job starts the deployment itself.
 name: Pages
 
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -32,13 +38,16 @@ jobs:
       - name: Build site
         run: node scripts/build.mjs
 
-      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: _site
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -51,3 +60,32 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  dependabot-merge:
+    if: >-
+      github.event_name == 'pull_request'
+      && github.event.pull_request.user.login == 'dependabot[bot]'
+      && github.actor == 'dependabot[bot]'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write       # merge the pull request
+      pull-requests: write
+      actions: write        # start the deployment on main
+    steps:
+      - id: meta
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+
+      - name: Merge and deploy
+        if: >-
+          contains(steps.meta.outputs.dependency-names, 'lib/markdown-pages')
+          || (steps.meta.outputs.package-ecosystem == 'github_actions'
+              && steps.meta.outputs.update-type != 'version-update:semver-major')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: |
+          gh pr merge "$PR_URL" --squash
+          gh workflow run pages.yml --ref main
