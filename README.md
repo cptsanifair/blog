@@ -1,38 +1,41 @@
 # blog.hm1b.de
 
-Quelltext des Blogs [blog.hm1b.de](https://blog.hm1b.de). Die Seiten sind Markdown-Dateien, die im Browser von [markdown-pages.js](https://github.com/schreibtischhelden/markdown-pages.js) gerendert werden (eingebunden als Submodul). Veröffentlicht wird über GitHub Pages.
+Source of the blog [blog.hm1b.de](https://blog.hm1b.de). The pages are Markdown files, rendered in the browser by [markdown-pages.js](https://github.com/schreibtischhelden/markdown-pages.js) (included as a submodule) and published with GitHub Pages. The blog is written in British English.
 
-## Neuen Artikel schreiben
+## Writing a post
 
-1. Datei `posts/JJJJ-MM-TT-titel.md` anlegen, z. B. `posts/2027-01-05-zertifikate.md`.
-   Erlaubt sind Buchstaben, Ziffern, `-`, `_` und `.`.
-2. Erste Überschrift `# Titel` – sie erscheint in der Artikelliste und als Browser-Titel.
-3. Committen und auf `main` pushen.
+1. Create `posts/YYYY-MM-DD-title.md`, for example `posts/2027-01-05-certificates.md`.
+   Letters, digits, `-`, `_` and `.` are allowed.
+2. Start with the heading `# Title`. It is used for the home page, the archive and the browser title. The date comes from the file name.
+3. Put `<!--more-->` where the excerpt on the home page should end. Without it, the home page shows the whole post.
+4. Commit and push to `main`.
 
-Der Workflow [Pages](.github/workflows/pages.yml) baut die Seite neu; die Startseite listet alle Artikel, neueste zuerst. Ein Artikel ist unter `https://blog.hm1b.de/?posts=JJJJ-MM-TT-titel` erreichbar.
+The [Pages](.github/workflows/pages.yml) workflow rebuilds the site. The home page shows excerpts of the seven newest posts (`POSTS_ON_HOME` in `scripts/build.mjs`), the archive lists all of them. A post is available at `https://blog.hm1b.de/?posts=YYYY-MM-DD-title`.
 
-## Aufbau
+## Layout
 
-| Datei / Ordner | Zweck |
+| File / folder | Purpose |
 | :--- | :--- |
-| `posts/*.md` | Artikel |
-| `home.md` | Startseite; die Zeile `<!-- posts -->` wird beim Build durch die Artikelliste ersetzt |
-| `header.md`, `footer.md`, `menu.json` | Kopf, Fuß, Navigation |
-| `index.html`, `assets/site.css` | HTML-Gerüst und eigene Styles |
-| `lib/markdown-pages/` | Submodul markdown-pages.js – nicht von Hand ändern |
-| `scripts/build.mjs` | Baut `_site/` (ohne Abhängigkeiten) |
-| `CNAME` | Eigene Domain `blog.hm1b.de` |
+| `posts/*.md` | Posts |
+| `home.md` | Home page; the build replaces the line `<!-- posts -->` with the excerpts |
+| `header.md`, `footer.md`, `menu.json` | Header, footer, navigation |
+| `index.html`, `assets/site.css`, `assets/site.js` | HTML skeleton, own styles and Markdown options |
+| `lib/markdown-pages/` | Submodule markdown-pages.js, never edit by hand |
+| `scripts/build.mjs`, `scripts/posts.mjs` | Build `_site/` including the archive (no dependencies) |
+| `tests/` | Unit tests |
+| `CNAME` | Custom domain `blog.hm1b.de` |
 
-## Lokal ansehen
+## Local preview
 
 ```bash
 git clone --recurse-submodules git@github.com:cptsanifair/blog.git
+node --test tests/*.test.mjs
 node scripts/build.mjs
 python -m http.server -d _site
 ```
 
-## Aktualisierungen
+## Updates
 
-Dependabot ([dependabot.yml](.github/dependabot.yml)) öffnet Pull Requests für `lib/markdown-pages` (täglich) und die GitHub Actions (wöchentlich).
+Dependabot ([dependabot.yml](.github/dependabot.yml)) opens pull requests for `lib/markdown-pages` (daily) and the GitHub Actions (weekly).
 
-Pull Requests werden gebaut, aber nicht veröffentlicht. Dependabot-PRs für `lib/markdown-pages` und Actions-Updates ohne Major-Sprung merged der Workflow automatisch, sobald der Build grün ist, und stößt danach das Deployment an. Major-Updates der Actions bleiben zur Prüfung offen.
+Pull requests are built but not published. The workflow merges Dependabot pull requests for `lib/markdown-pages` and non-major updates of the actions automatically once the build is green, then starts the deployment. Major updates of the actions stay open for review.

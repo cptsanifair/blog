@@ -35,6 +35,9 @@ jobs:
         run: git -c url."https://github.com/".insteadOf="git@github.com:" submodule update --init --depth 1 lib/markdown-pages
 
       # Node.js is preinstalled on the runner; the build has no dependencies
+      - name: Run unit tests
+        run: node --test tests/*.test.mjs
+
       - name: Build site
         run: node scripts/build.mjs
 

@@ -1,6 +1,7 @@
 {
 	"main": [
-		{ "title": "Start", "href": "." },
-		{ "title": "Quelltext", "href": "https://github.com/cptsanifair/blog" }
+		{ "title": "Home", "href": "." },
+		{ "title": "Archive", "page": "archive" },
+		{ "title": "Source", "href": "https://github.com/cptsanifair/blog" }
 	]
 }

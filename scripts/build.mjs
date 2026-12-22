@@ -1,50 +1,18 @@
 // Builds the site into _site/ for GitHub Pages.
 // - home.md becomes README.md (the home page of markdown-pages.js), with the
-//   line "<!-- posts -->" replaced by a list of all posts, newest first
+//   line "<!-- posts -->" replaced by excerpts of the newest posts
+// - pages/archive.md lists all posts
 // - only the files the site needs are copied (allowlist)
 // Usage: node scripts/build.mjs   (no dependencies)
 
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { isPostFile, parsePost, renderArchive, renderExcerpts, renderPost } from './posts.mjs';
 
 const OUT = '_site';
 const LIB = 'lib/markdown-pages';
-const POST_FILE = /^(\d{4})-(\d{2})-(\d{2})-[a-z0-9_.-]+\.md$/i;
 const MARKER = '<!-- posts -->';
-
-function escapeHtml(text) {
-	return text.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-}
-
-function readPosts() {
-	if (!existsSync('posts')) {
-		return [];
-	}
-	return readdirSync('posts')
-		.filter((name) => POST_FILE.test(name))
-		.map((name) => {
-			const [, year, month, day] = name.match(POST_FILE);
-			const text = readFileSync(join('posts', name), 'utf8');
-			const heading = text.split(/\r?\n/).find((line) => /^#\s+\S/.test(line));
-			const slug = name.slice(0, -3);
-			return {
-				slug,
-				iso: `${year}-${month}-${day}`,
-				date: `${day}.${month}.${year}`,
-				title: heading ? heading.replace(/^#\s+/, '').trim() : slug,
-			};
-		})
-		.sort((a, b) => b.slug.localeCompare(a.slug));
-}
-
-function postList(posts) {
-	if (posts.length === 0) {
-		return '*Noch keine Artikel.*';
-	}
-	const items = posts.map((post) =>
-		`<li><time datetime="${post.iso}">${post.date}</time> <a href="?posts=${encodeURIComponent(post.slug)}">${escapeHtml(post.title)}</a></li>`);
-	return `<ul class="post-list">\n${items.join('\n')}\n</ul>`;
-}
+const POSTS_ON_HOME = 7;
 
 if (!existsSync(join(LIB, 'markdown-pages.js'))) {
 	console.error(`${LIB} is missing - run: git submodule update --init ${LIB}`);
@@ -52,23 +20,33 @@ if (!existsSync(join(LIB, 'markdown-pages.js'))) {
 }
 
 rmSync(OUT, { recursive: true, force: true });
-mkdirSync(OUT);
 
-const copy = (path) => {
+for (const path of [
+	'index.html', 'CNAME', '.nojekyll', 'header.md', 'footer.md', 'menu.json', '404.md', 'assets', 'posts', 'pages',
+	`${LIB}/markdown-pages.js`, `${LIB}/assets`, `${LIB}/LICENSE`,
+]) {
 	if (existsSync(path)) {
 		cpSync(path, join(OUT, path), { recursive: true });
 	}
-};
+}
 
-['index.html', 'CNAME', '.nojekyll', 'header.md', 'footer.md', 'menu.json', '404.md', 'assets', 'posts', 'pages']
-	.forEach(copy);
-[`${LIB}/markdown-pages.js`, `${LIB}/assets`, `${LIB}/LICENSE`].forEach(copy);
+const posts = readdirSync('posts')
+	.filter(isPostFile)
+	.map((name) => parsePost(name, readFileSync(join('posts', name), 'utf8')))
+	.sort((a, b) => (a.slug < b.slug ? 1 : -1));
 
-const posts = readPosts();
+for (const post of posts) {
+	writeFileSync(join(OUT, 'posts', `${post.slug}.md`), renderPost(post));
+}
+
+mkdirSync(join(OUT, 'pages'), { recursive: true });
+writeFileSync(join(OUT, 'pages', 'archive.md'), renderArchive(posts));
+
 const home = readFileSync('home.md', 'utf8');
 if (!home.includes(MARKER)) {
-	console.warn(`home.md has no "${MARKER}" line - the post list is not shown`);
+	console.error(`home.md has no "${MARKER}" line`);
+	process.exit(1);
 }
-writeFileSync(join(OUT, 'README.md'), home.replace(MARKER, postList(posts)));
+writeFileSync(join(OUT, 'README.md'), home.replace(MARKER, () => renderExcerpts(posts.slice(0, POSTS_ON_HOME))));
 
 console.log(`Built ${OUT}/ with ${posts.length} post(s)`);

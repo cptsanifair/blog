@@ -23,7 +23,20 @@ header .mdp-menu-main {
 
 .post-list time {
     display: inline-block;
-    min-width: 6.5em;
+    min-width: 10em;
     color: var(--pico-muted-color);
     font-variant-numeric: tabular-nums;
+}
+
+.post-title {
+    margin-bottom: 0.25rem;
+}
+
+.post-title a {
+    text-decoration: none;
+}
+
+.post-date {
+    color: var(--pico-muted-color);
+    font-size: 0.9em;
 }

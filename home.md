@@ -1,7 +1,7 @@
 # hm1b Blog
 
-Notizen rund ums Heimnetz, Selfhosting und was sonst so anfällt.
-
-## Artikel
+Notes on home networking, self-hosting and whatever else comes up.
 
 <!-- posts -->
+
+<p class="post-archive"><a href="?page=archive">All posts</a></p>
