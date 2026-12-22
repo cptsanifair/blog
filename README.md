@@ -1,6 +1,6 @@
 # blog.hm1b.de
 
-Quelltext des Blogs [blog.hm1b.de](https://blog.hm1b.de). Die Seiten sind Markdown-Dateien, die im Browser von [markdown-pages.js](https://github.com/schreibtischhelden/markdown-pages.js) gerendert werden (eingebunden als Submodul aus dem Fork [cptsanifair/markdown-pages.js](https://github.com/cptsanifair/markdown-pages.js)). Veröffentlicht wird über GitHub Pages.
+Quelltext des Blogs [blog.hm1b.de](https://blog.hm1b.de). Die Seiten sind Markdown-Dateien, die im Browser von [markdown-pages.js](https://github.com/schreibtischhelden/markdown-pages.js) gerendert werden (eingebunden als Submodul). Veröffentlicht wird über GitHub Pages.
 
 ## Neuen Artikel schreiben
 
@@ -33,6 +33,6 @@ python -m http.server -d _site
 
 ## Aktualisierungen
 
-Dependabot ([dependabot.yml](.github/dependabot.yml)) öffnet Pull Requests für `lib/markdown-pages` (täglich) und die GitHub Actions (wöchentlich). Der Fork selbst wird täglich mit upstream synchronisiert.
+Dependabot ([dependabot.yml](.github/dependabot.yml)) öffnet Pull Requests für `lib/markdown-pages` (täglich) und die GitHub Actions (wöchentlich).
 
 Pull Requests werden gebaut, aber nicht veröffentlicht. Dependabot-PRs für `lib/markdown-pages` und Actions-Updates ohne Major-Sprung merged der Workflow automatisch, sobald der Build grün ist, und stößt danach das Deployment an. Major-Updates der Actions bleiben zur Prüfung offen.

@@ -30,7 +30,7 @@ jobs:
           submodules: false
           persist-credentials: false
 
-      # .gitmodules uses SSH URLs; the public fork is fetched over HTTPS instead
+      # .gitmodules uses SSH URLs; the public library is fetched over HTTPS instead
       - name: Fetch markdown-pages.js submodule
         run: git -c url."https://github.com/".insteadOf="git@github.com:" submodule update --init --depth 1 lib/markdown-pages
 
