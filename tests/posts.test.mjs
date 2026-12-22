@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { isPostFile, parsePost, renderArchive, renderExcerpts, renderPost } from '../scripts/posts.mjs';
+import { addPostsToMenu, isPostFile, parsePost, renderArchive, renderExcerpts, renderPost } from '../scripts/posts.mjs';
 
 const NAME = '2023-05-01-sample.md';
 
@@ -57,4 +57,17 @@ test('escapes titles in generated HTML', () => {
 
 test('says so when there are no posts', () => {
 	assert.equal(renderExcerpts([]), '*No posts yet.*');
+});
+
+test('lists posts below the archive menu item only', () => {
+	const menu = { main: [{ title: 'Home', href: '.' }, { title: 'Archive', page: 'archive' }] };
+	const result = addPostsToMenu(menu, [parsePost(NAME, '# Title\n')]);
+	assert.deepEqual(result.main, [
+		{ title: 'Home', href: '.' },
+		{ title: 'Archive', page: 'archive', children: [{ title: 'Title', href: '?posts=2023-05-01-sample' }] },
+	]);
+});
+
+test('fails when the menu has no archive', () => {
+	assert.throws(() => addPostsToMenu({ main: [] }, []), /archive/);
 });

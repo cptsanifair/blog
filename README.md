@@ -10,7 +10,7 @@ Source of the blog [blog.hm1b.de](https://blog.hm1b.de). The pages are Markdown 
 3. Put `<!--more-->` where the excerpt on the home page should end. Without it, the home page shows the whole post.
 4. Commit and push to `main`.
 
-The [Pages](.github/workflows/pages.yml) workflow rebuilds the site. The home page shows excerpts of the seven newest posts (`POSTS_ON_HOME` in `scripts/build.mjs`), the archive lists all of them. A post is available at `https://blog.hm1b.de/?posts=YYYY-MM-DD-title`.
+The [Pages](.github/workflows/pages.yml) workflow rebuilds the site. The home page shows excerpts of the seven newest posts (`POSTS_ON_HOME` in `scripts/build.mjs`), the archive lists all of them. The search in the header covers all posts; the build adds them to `menu.json` for it. A post is available at `https://blog.hm1b.de/?posts=YYYY-MM-DD-title`.
 
 ## Layout
 
