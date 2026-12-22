@@ -40,3 +40,87 @@ header .mdp-menu-main {
     color: var(--pico-muted-color);
     font-size: 0.9em;
 }
+
+/* search (lib/markdown-pages/assets/docs.js) */
+
+body > header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem 1.5rem;
+}
+
+.docs-search {
+    position: relative;
+    width: 14rem;
+    margin: 0.5rem 0 0;
+}
+
+.docs-search input[type="search"] {
+    height: 2.2rem;
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.docs-search-results {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% + 0.4rem);
+    right: 0;
+    width: min(30rem, calc(100vw - 2rem));
+    max-height: 70vh;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0.4rem 0;
+    border: 1px solid var(--pico-muted-border-color);
+    background: var(--pico-background-color);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+}
+
+.docs-search-results li {
+    margin: 0;
+    list-style: none;
+}
+
+.docs-search-results a,
+.docs-result-empty {
+    display: block;
+    padding: 0.5rem 0.9rem;
+    color: var(--pico-color);
+}
+
+.docs-search-results a:hover,
+.docs-search-results a[aria-selected="true"] {
+    background: var(--pico-muted-border-color);
+}
+
+.docs-result-title,
+.docs-result-snippet {
+    display: block;
+}
+
+.docs-result-title {
+    font-weight: 600;
+}
+
+.docs-result-section {
+    display: none;
+}
+
+.docs-result-snippet {
+    font-size: 0.85rem;
+    color: var(--pico-muted-color);
+}
+
+@media (max-width: 40rem) {
+    .docs-search {
+        width: calc(100vw - 2rem);
+    }
+}
+
+/* overrides the pill shape Pico gives to children of [role="search"] */
+form.docs-search > input[type="search"],
+form.docs-search > ul.docs-search-results {
+    border-radius: 0.4rem;
+}

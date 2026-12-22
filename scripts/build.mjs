@@ -1,13 +1,13 @@
 // Builds the site into _site/ for GitHub Pages.
 // - home.md becomes README.md (the home page of markdown-pages.js), with the
 //   line "<!-- posts -->" replaced by excerpts of the newest posts
-// - pages/archive.md lists all posts
+// - pages/archive.md lists all posts, and so does menu.json for the search
 // - only the files the site needs are copied (allowlist)
 // Usage: node scripts/build.mjs   (no dependencies)
 
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { isPostFile, parsePost, renderArchive, renderExcerpts, renderPost } from './posts.mjs';
+import { addPostsToMenu, isPostFile, parsePost, renderArchive, renderExcerpts, renderPost } from './posts.mjs';
 
 const OUT = '_site';
 const LIB = 'lib/markdown-pages';
@@ -41,6 +41,9 @@ for (const post of posts) {
 
 mkdirSync(join(OUT, 'pages'), { recursive: true });
 writeFileSync(join(OUT, 'pages', 'archive.md'), renderArchive(posts));
+
+const menu = JSON.parse(readFileSync('menu.json', 'utf8'));
+writeFileSync(join(OUT, 'menu.json'), JSON.stringify(addPostsToMenu(menu, posts), null, '\t'));
 
 const home = readFileSync('home.md', 'utf8');
 if (!home.includes(MARKER)) {
