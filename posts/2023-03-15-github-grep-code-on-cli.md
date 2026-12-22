@@ -1,28 +1,28 @@
-# Github - grep code on cli
+# GitHub - grep code on the CLI
 
-sometimes its a fucking mess to get the latest releases from repositorys on cli from GitHub, but there are ways to make it work (most time). 
+Sometimes it's a fucking mess to get the latest releases of a repository from GitHub on the CLI, but there are ways to make it work (most of the time).
 <!--more-->
 
-## ways to get 
+## Ways to get it
 
 
-### branch
-the simple way i to get a branch, as tar or zip file
+### Branch
+The simple way is to get a branch as a tar or zip file:
 `GET https://github.com/ *:owner* / *:repo* / ( *zipball* or *tarball* ) [ / *:branch-name* ]`
 
-sample:
+Sample:
 `GET https://github.com/reactiveui/reactiveui/tarball/master`
 
-if u dont specify a branch u get the default branch
+If you don't specify a branch, you get the default branch.
 
 
-### latest tags
-normally you would need to know the tag, but lucky u! there is a permalink for latest-tags and -releases.
+### Latest tags
+Normally you would need to know the tag, but lucky you! There is a permalink for the latest tags and releases.
 ```
 GET https://api.github.com/repos/ *:owner* / *:repo* /releases/latest
 ```
 
-sample, with output
+Sample, with output:
 ```
 GET https://api.github.com/repos/reactiveui/reactiveui/releases/latest
 
@@ -36,14 +36,14 @@ GET https://api.github.com/repos/reactiveui/reactiveui/releases/latest
 }
 ```
 
-download with _wget_
+Download with _wget_:
 ```
 URL=$(wget https://api.github.com/repos/reactiveui/ReactiveUI/releases/latest -O - | \
 awk -F \" -v RS="," '/tarball_url/ {print $(NF-1)}'); \
 wget $URL -O $(basename "$URL").tar.gz
 ```
 
-download with _curl_
+Download with _curl_:
 ```
 URL=$(curl -s https://api.github.com/repos/reactiveui/ReactiveUI/releases/latest | \
 awk -F \" -v RS="," '/tarball_url/ {print $(NF-1)}'); \
@@ -51,12 +51,12 @@ curl -L $URL -o $(basename $URL).tar.gz
 ```
 
 
-### latest releases
-note: 
-* binaryfiles, like executables, come with "browser\_download\_url" instead of tar-/zipball\_url
-* sometimes there are platform specific releases
+### Latest releases
+Note:
+* binary files, like executables, come with "browser\_download\_url" instead of tar-/zipball\_url
+* sometimes there are platform-specific releases
 
-sample, with https://api.github.com/repos/mozilla/geckodriver/releases/latest 
+Sample, with https://api.github.com/repos/mozilla/geckodriver/releases/latest 
 ```
 curl -s https://api.github.com/repos/mozilla/geckodriver/releases/latest | grep browser_download_url
       "browser_download_url": "https://github.com/mozilla/geckodriver/releases/download/v0.32.2/geckodriver-v0.32.2-linux-aarch64.tar.gz"
@@ -72,12 +72,12 @@ curl -s https://api.github.com/repos/mozilla/geckodriver/releases/latest | grep 
       "browser_download_url": "https://github.com/mozilla/geckodriver/releases/download/v0.32.2/geckodriver-v0.32.2-win64.zip"
 ```
 
-at this point u need a more specific filter (exsample: win64) with awk
+At this point you need a more specific filter (for example: win64) with awk:
 ```
 awk -F \" -v RS="," '/browser_download_url.*win64/ {print $(NF-1)}'
 ```
 
-download with _curl_
+Download with _curl_:
 ```
 URL=$(curl -s https://api.github.com/repos/mozilla/geckodriver/releases/latest | \
 awk -F \" -v RS="," '/browser_download_url/ {print $(NF-1)}'); \
@@ -85,10 +85,10 @@ curl -L $URL -o $(basename $URL)
 ```
 
 
-thats it, nice enough for cli scripts
+That's it, nice enough for CLI scripts.
 
 
-sources:
+Sources:
 [1] https://docs.github.com/de/rest/releases/releases?apiVersion=2022-11-28#get-the-latest-release
 [2] https://docs.github.com/de/rest/releases/releases?apiVersion=2022-11-28#get-a-release-by-tag-name
 [3] https://stackoverflow.com/questions/21439239/download-latest-github-release

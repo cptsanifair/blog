@@ -1,18 +1,18 @@
-# Sieve Mailfilter - filter to folder
+# Sieve Mail Filter - filter to folder
 
-As allready wrote, [#Sieve Mailfilter and how to have fun](?posts=2023-05-11-sieve-mailfiler-and-how-to-have-fun), today i show a sniped to filter Mails from whole Domains or single-Sender to a folder. <!--more-->
+Following my earlier post, [#Sieve Mail Filter (and how to have fun)](?posts=2023-05-11-sieve-mailfiler-and-how-to-have-fun), today I'll show a snippet to filter mails from whole domains or single senders into a folder. <!--more-->
 
 
-1. split the TLD from E-Mail-Address
+1. Split the domain of the email address and join its parts with a minus (-)
 ```
 #set Domain
 if envelope :domain :matches "from" "*.*" {
   set :lower "domain" "${1}-${2}";
 }
 ```
-With this Information we are able to the Domain for later use.
+With this information we are able to keep the domain for later use.
 
-2. split the localuser-Part and replace dots (.) by minus (-)
+2. Split the local part and replace dots (.) with a minus (-)
 ```
 #set from, replace . with -
 if envelope :localpart :matches "from" "*.*.*" {
@@ -25,9 +25,9 @@ elsif envelope :localpart :matches "from" "*" {
   set :lower "localuser" "${1}";
 }
 ```
-With this we have a localuser part
+With this we have the local part.
 
-3. at leased we try to find the right directory for the E-Mail to send in
+3. At last we try to find the right folder to put the email in
 ```
 # domain in INBOX
 if mailboxexists "INBOX.${domain}" {
@@ -40,8 +40,8 @@ if mailboxexists "INBOX.${localuser}+${domain}" {
   stop;
 }
 ```
-Notice: a Plus-Sign (+) will be used at At-Sign (@) in the folder-structure.
+Note: a plus sign (+) is used instead of the at sign (@) in the folder structure.
 
-In this example will all incoming mails sorted in Folder if there is a folder by Domain or fully sender Address in INBOX.
+In this example, all incoming mails are sorted into a folder if INBOX contains one for the domain or the full sender address.
 
 Have fun ;)

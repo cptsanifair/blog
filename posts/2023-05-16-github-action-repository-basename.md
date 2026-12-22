@@ -1,10 +1,10 @@
-# github action Repository basename
+# GitHub Action: repository basename
 
-#Github #actions help you to #automate Processes (CI/CD).
+#GitHub #actions help you to #automate processes (CI/CD).
 
-In my Example I need the #Basename of a #Repository. 
+In my example I need the #basename of a #repository.
 <!--more-->
-As you know, actions are saved in your Repository under the Path:
+As you know, actions are saved in your repository under the path:
 `.github/workflows/workflow.yaml`
 
 ```yaml
@@ -17,11 +17,11 @@ As you know, actions are saved in your Repository under the Path:
         # echo target repository basename
       - name: fetch translations
         run: 
-          echp ${{ env.REPO_NAME }}
+          echo ${{ env.REPO_NAME }}
 ```
 
 
-If found this working Solution on StackOverflow [1]
+I found this working solution on Stack Overflow [1].
 
 
 [1] https://stackoverflow.com/a/71799882

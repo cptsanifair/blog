@@ -1,29 +1,29 @@
-# Its implemented!11
+# It's implemented!11
 
-In May i begun to work on a Project how i want to use #Crowdin for translations. And tried to display the translation progress as easy as fuck.
+In May I began to work on a project in which I want to use #Crowdin for translations. And I tried to make displaying the translation progress easy as fuck.
 
-Crowdin offers Badgets per Language, but they used <!--more-->an indexed #json #array. The #Badget jsonpath query select a specific, hardcoded index. In case the index change - you are fucked.
+Crowdin offers badges per language, but they used <!--more-->an indexed #JSON #array. The JSONPath query of the #badge selects a specific, hardcoded index. If the index changes, you are fucked.
 
-So i invent a solution for a working jsonpath query and offered #Crowdin to implement it. And they did!
+So I came up with a working JSONPath query and suggested that #Crowdin implement it. And they did!
 
 
-### old style
-bevor the solution was implemented the query for languages looks like
+### Old style
+Before the solution was implemented, the query for languages looked like this:
 ```json
 $.progress.(n).data.translationProgress
 $.progress.(n).data.approvalProgress
 ```
 
-### new style
-the new jsonpath query is
+### New style
+The new JSONPath query is:
 ```json
 $.progress[?(@.data.languageId==%27%bs%27%)].data.translationProgress
 $.progress[?(@.data.languageId==%27%bs%27%)].data.approvalProgress
 ```
 
-you need to notice, thats needed to escape the ' char as %27% to get it working.
+Please note that you need to escape the ' character as %27% to get it working.
 
 
 
-Hopefully you can enjoy the new "feature"!
+I hope you enjoy the new "feature"!
 
