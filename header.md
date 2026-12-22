@@ -1,9 +1,9 @@
 <div id="skip">
-    <a href="#main">Zum Inhalt springen</a>
+    <a href="#main">Skip to content</a>
 </div>
 
 {{menu:main}}
 
 <p role="navigation" data-mdp-menu-fallback>
-    <a href=".">Start</a>
+    <a href=".">Home</a>
 </p>
