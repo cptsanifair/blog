@@ -1,49 +1,51 @@
-# Lockerer Kürbiskuchen von Julia Child’s Tante Helen, via Julia Moskin
+# Fluffy Pumpkin Pie from Julia Child’s Aunt Helen, via Julia Moskin
 
-translated by Cpt.Sanifair<!--more--> from [1]
-
----
-
-- Ofen, 230-190°C
-- ca 30min Arbeit
-- ca 60min Backzeit
+A light pumpkin pie with molasses, plenty of spice and, if you like, a splash of bourbon.<!--more--> Adapted from [1], with metric quantities.
 
 ---
 
-# Zutaten, für 1 - 2 Kuchen
+- Oven: 230°C, later 190°C
+- About 50 minutes of preparation
+- About 45 minutes of baking, plus 20-30 minutes of resting
 
-| Menge | Bezeichnung |
+---
+
+## Ingredients, for 2 pies
+
+| Quantity | Ingredient |
 | :--- | :--- |
-| 4 | große Eier |
-| 2 | Kürbispüree 450ml (900ml) [2] |
-| 200g | leicht brauner Zucker |
-| 230g | Zucker |
-|   | Salz ohne Zusätze |
-| 3 EL |  Sirup |
-| 3 EL | (optional) bourbon or dark rum |
-|  3 TL |geriebener Zimt |
-|  3 TL  |geriebener Ingwer|
-|  1/4 TL | geriebenes Muskat|
-|  1/4 TL |geriebene Nelken |
-|  250g | Süße Sahne |
-|  180ml  | Milch |
-| 2x 23cm oder<br>1x 30cm | Tortenschale (ungebacken) |
+| 4 | large eggs |
+| 850 g | pumpkin purée (2 tins of 425 g, or home-made [2]) |
+| 200 g | light brown sugar |
+| 200 g | granulated sugar, for the filling |
+| 25 g (2 tbsp) | granulated sugar, for the egg whites |
+| 5 ml (1 tsp) + a pinch | salt |
+| 45 ml (3 tbsp) | molasses (or black treacle) |
+| 45 ml (3 tbsp) | bourbon or dark rum (optional) |
+| 15 ml (3 tsp) | ground cinnamon |
+| 15 ml (3 tsp) | ground ginger |
+| 1 ml (1/4 tsp) | ground nutmeg |
+| 1 ml (1/4 tsp) | ground cloves |
+| 240 ml | whipping cream |
+| 180 ml | whole milk, plus a little more if needed |
+| 2x 23 cm or<br>1x 28 cm | pie case (unbaked) |
 
 ---
 
-1. Den Ofen auf 230°C vorheizen, Eier trennen und bereit stellen
+## Method
 
-2. Vermengen (im Mixer / Schüssel mit Rückgerät):
-Zucker, 1 TL Salz, Rum (optional), Sirup, Zimt, Ingwer, Muskat, Nelken, Eigelb, Sahne, Milch bis ein cremiges Püree entstanden ist
+1. Preheat the oven to 230°C, with a rack in the middle. Separate the eggs.
 
-3. Das Eiweiß in einer Schale schaumig schlagen, 1 pr. Salz zugeben. Im weiteren in die Masse (2) unterheben.
+2. Mix the pumpkin purée, brown sugar, 200 g granulated sugar, 5 ml salt, molasses, bourbon or rum, spices, egg yolks, cream and milk until smooth. The result should be a soft purée. If it is too stiff, add more milk, 15 ml at a time.
 
-4. unverzüglich in die Tortenschalen füllen, im Ofen backen bis eine leicht goldene Kruste entsteht, da nach den Ofen auf 190°C reduzieren und 25-30 Minuten backen lassen. (Die Mitte kann leicht feucht bleiben, wenn die Kruste zu braun wird, dann mit Abdecken)
+3. In a clean bowl, whisk the egg whites until they foam. Add the pinch of salt, then the remaining 25 g of sugar bit by bit, until you have glossy, stiff peaks. Stir a quarter of it well into the pumpkin mixture and carefully fold in the rest.
 
-5. Nach dem backen im Ofen 20-30 Minuten abkühlen lassen. 
+4. Fill the pie cases straight away, almost up to the rim. Bake for 10-15 minutes, until the edge of the crust starts to colour. Turn the oven down to 190°C and bake for another 25-30 minutes. A skewer pushed in about 5 cm from the edge should come out clean, while the centre may still be slightly moist. If the crust browns too quickly, cover it with foil.
 
-Wird warm Serviert, oder gut eingepackt im Kühlschrank zwei Tage haltbar (bei Zimmertemperatur servieren).
+5. Switch the oven off, wedge the door open a little and leave the pies inside for 20-30 minutes. This keeps the filling from going watery.
+
+Serve warm. Well wrapped, the pie keeps in the fridge for up to two days; bring it back to room temperature before serving.
 
 
 [1] https://food52.com/recipes/86591-julia-child-fluffy-pumpkin-pie-recipe/
-[2] https://biancazapatka.com/de/kuerbispueree-3-arten-der-zubereitung/
+[2] https://biancazapatka.com/de/kuerbispueree-3-arten-der-zubereitung/ (in German)
