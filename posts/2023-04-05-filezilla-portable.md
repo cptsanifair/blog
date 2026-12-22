@@ -1,11 +1,11 @@
-# Filezilla "portable" 
+# FileZilla "portable"
 
-or #howto use #filezilla without any installation.
+Or: #howto use #FileZilla without any installation.
 <!--more-->
 
-1. Download the latest #FileZilla Version (non-installer) [^1]
-2. copy ./docs/fzdefaults.xml.example to ./fzdefaults.xml
-3. set "Config Location" to "./"
+1. Download the latest #FileZilla version (non-installer) [^1]
+2. Copy ./docs/fzdefaults.xml.example to ./fzdefaults.xml
+3. Set "Config Location" to "./"
 
 ```xml
 <FileZilla3>
@@ -15,7 +15,7 @@ or #howto use #filezilla without any installation.
 </FileZilla3>
 ```
 
-and you are ready to go with #FileZilla
+And you are ready to go with #FileZilla.
 
 
 [^1] https://filezilla-project.org/download.php?show_all=1

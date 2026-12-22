@@ -1,14 +1,14 @@
-# Sieve Mailfiler (and how to have fun)
+# Sieve Mail Filter (and how to have fun)
 
-#Sieve "An Email Filtering Language", specified by RFC5228 [1].
+#Sieve is "An Email Filtering Language", specified by RFC 5228 [1].
 
-The Focus of #Sieve points to #simplicity, #independency and #expandability from access method or platform. Sieve-Scripts run already in the Process of #Mail delivery on #Server-Side. Sieve supports #Plugins, like #LDAP.
+#Sieve focuses on #simplicity, #expandability and #independence from the access method or platform. Sieve scripts already run during #mail delivery on the #server side. Sieve supports #plugins, like #LDAP.
 
 <!--more-->
 
 
 
-#### Archiving Mails (like Mailinglists) by Date [2]:
+#### Archiving mails (like mailing lists) by date [2]:
 ```sieve
 require ["variables","date","fileinto","mailbox"];
 
@@ -24,7 +24,7 @@ if header :is "list-id" "dovecot.dovecot.org" {
 ```
 
 
-#### Sort Mails by Sender
+#### Sort mails by sender
 ```sieve
 # Mails from a mailing list will be put into the folder "mailinglist"
 require "copy";
@@ -36,12 +36,12 @@ if address :is ["From", "To"] "mailinglist@example.com" {
 }
 ```
 
-And many, many, many more possibilitys for Mailbox-Filter [2][3][4][5].
+And there are many, many, many more possibilities for mailbox filters [2][3][4][5].
 
 
-And there is a great Editor [6], too!
+And there is a great editor [6], too!
 
-#### Sieve Editor [6]
+#### Sieve editor [6]
 https://github.com/thsmi/sieve
 
 ```

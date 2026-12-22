@@ -1,11 +1,11 @@
-# github action commit to remote repository
+# GitHub Action: commit to a remote repository
 
-#Github #actions help you to #automate Processes (CI/CD).
+#GitHub #actions help you to #automate processes (CI/CD).
 
-In my Example I tried to checkout source code, scan for Strings, append found Strings to a File and commit changes to separate repository.
+In my example I tried to check out source code, scan for strings, append the strings found to a file and commit the changes to a separate repository.
 <!--more-->
 
-As you know, actions are saved in your Repository under the Path:
+As you know, actions are saved in your repository under the path:
 `.github/workflows/workflow.yaml`
 
 ```yaml
@@ -33,11 +33,11 @@ steps:
 ```
 
 Explanation:
--1. Checkout run with "example/source"
--2․ Checkout run with "example/target"
-  - used "with":
-    - repository to Checkout a other Repo
-    - ssh-key for authentication (Deploy Key for target)
--3. commit Changes, if found 
 
-Good luck! 
+1. The first checkout runs with "example/source"
+2. The second checkout runs with "example/target", using "with":
+    - repository to check out another repo
+    - ssh-key for authentication (deploy key for the target)
+3. Commit changes, if there are any
+
+Good luck!
