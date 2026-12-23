@@ -1,6 +1,6 @@
 # Sieve Mail Filter - filter to folder
 
-Following my earlier post, [#Sieve Mail Filter (and how to have fun)](?posts=2023-05-11-sieve-mailfiler-and-how-to-have-fun), today I'll show a snippet to filter mails from whole domains or single senders into a folder. <!--more-->
+Following my earlier post, [Sieve Mail Filter (and how to have fun)](?posts=2023-05-11-sieve-mailfiler-and-how-to-have-fun), today I'll show a #Sieve snippet to filter mails from whole domains or single senders into a folder. <!--more-->
 
 
 1. Split the domain of the email address and join its parts with a minus (-)
