@@ -1,4 +1,5 @@
 # termsrv.dll Patch
+<!--updated 2026-12-22-->
 
 This is a guide on how to enable multiple user logons over the Remote Desktop Protocol (RDP) for the Windows Terminal Service.
 <!--more-->

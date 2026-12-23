@@ -8,7 +8,8 @@ Source of the blog [blog.hm1b.de](https://blog.hm1b.de). The pages are Markdown 
    Letters, digits, `-`, `_` and `.` are allowed.
 2. Start with the heading `# Title`. It is used for the home page, the archive and the browser title. The date comes from the file name.
 3. Put `<!--more-->` where the excerpt on the home page should end. Without it, the home page shows the whole post.
-4. Commit and push to `main`.
+4. After changing the content of a published post, add the line `<!--updated YYYY-MM-DD-->` below the title. The date is shown next to the publication date; the order of the posts stays the same. Corrected spelling needs no update date.
+5. Commit and push to `main`.
 
 The [Pages](.github/workflows/pages.yml) workflow rebuilds the site. The home page shows excerpts of the seven newest posts (`POSTS_ON_HOME` in `scripts/build.mjs`), the archive lists all of them. The search in the header covers all posts; the build adds them to `menu.json` for it.
 
