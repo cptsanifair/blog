@@ -10,7 +10,7 @@ In March 2023 this blog started with [It's Alive](?posts=2023-03-14-its-alive): 
 | Address | blog.sanifair.xyz | [blog.hm1b.de](https://blog.hm1b.de/) |
 | Software | [WriteFreely](https://writefreely.org/) | [markdown-pages.js](https://github.com/schreibtischhelden/markdown-pages.js) |
 | Posts live in | a database | Markdown files in a [Git repository](https://github.com/cptsanifair/blog) |
-| Runs on | my own server | [GitHub Pages](https://pages.github.com/) |
+| Runs on | [Uberspace](https://uberspace.de/) | [GitHub Pages](https://pages.github.com/) |
 
 No login, no database and no backend to look after. A new post is a new file, and your browser turns it into the page you are reading.
 

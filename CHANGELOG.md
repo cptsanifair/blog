@@ -9,6 +9,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 - Added the blog skeleton: markdown-pages.js as submodule, header, footer, menu and home page.
 - Added excerpts of the seven newest posts on the home page, cut at `<!--more-->`, and an archive page listing all posts.
 - Added a search over all posts.
+- Added clickable tags: `#tag` in a post leads to all posts with that tag, the archive lists all tags.
 - Added the publication date below the title of each post.
 - Added the 13 posts of the previous blog, blog.sanifair.xyz.
 - Added the opening post "Re: It's Alive" about the move from the previous blog; the blog is in British English.

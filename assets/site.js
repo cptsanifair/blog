@@ -1,17 +1,17 @@
 // Options of the blog, set before markdown-pages.js renders a page.
 
-// "#tag at the start of a line" is a hashtag, not a heading
-MarkdownPages.showdownOptions.requireSpaceBeforeHeadingText = true;
-// bare URLs become links; underscores inside them stay as they are
-MarkdownPages.showdownOptions.simplifiedAutoLink = true;
-MarkdownPages.showdownOptions.literalMidWordUnderscores = true;
+// "#tag" in a post links to the list of all posts with that tag
+MarkdownPages.tags = true;
+MarkdownPages.tagLabels.empty = 'No posts with this tag.';
 
-// the search (docs.js) covers posts only; the home page and the archive repeat their text
-(function () {
-	var flattenMenu = MarkdownPages.flattenMenu;
-	MarkdownPages.flattenMenu = function (menu) {
-		return flattenMenu(menu).filter(function (page) {
-			return page.file !== null && page.file.indexOf('posts/') === 0;
-		});
-	};
-})();
+// Home is linked as "/" in menu.json: with "." the library would collect the tags
+// of the excerpts too and list the home page as a post. The price is that it
+// does not recognise the current page, so that is marked here.
+document.addEventListener('mdp:rendered', function (event) {
+	if (event.detail.region === 'header' && MarkdownPages.resolvePage(window.location.search) === 'README.md') {
+		var home = document.querySelector('body > header a[href="/"]');
+		if (home) {
+			home.setAttribute('aria-current', 'page');
+		}
+	}
+});

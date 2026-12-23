@@ -71,3 +71,7 @@ test('lists posts below the archive menu item only', () => {
 test('fails when the menu has no archive', () => {
 	assert.throws(() => addPostsToMenu({ main: [] }, []), /archive/);
 });
+
+test('shows the tag overview in the archive', () => {
+	assert.match(renderArchive([]), /^\{\{tags\}\}$/m);
+});
