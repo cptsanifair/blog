@@ -1,4 +1,5 @@
 # Fluffy Pumpkin Pie from Julia Child’s Aunt Helen, via Julia Moskin
+<!--updated 2026-12-22-->
 
 A light pumpkin pie with molasses, plenty of spice and, if you like, a splash of bourbon.<!--more--> Adapted from [1], with metric quantities.
 

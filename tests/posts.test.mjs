@@ -75,3 +75,26 @@ test('fails when the menu has no archive', () => {
 test('shows the tag overview in the archive', () => {
 	assert.match(renderArchive([]), /^\{\{tags\}\}$/m);
 });
+
+test('shows the update date on the post and the home page, not in the archive', () => {
+	const post = parsePost(NAME, '# Title\n<!--updated 2024-02-29-->\n\nIntro<!--more-->Rest\n');
+	for (const html of [renderPost(post), renderExcerpts([post])]) {
+		assert.match(html, /1 May 2023<\/time> · updated <time datetime="2024-02-29">29 February 2024/);
+		assert.doesNotMatch(html, /<!--/);
+	}
+	assert.doesNotMatch(renderArchive([post]), /2024/);
+});
+
+test('shows no update date without the comment or with it in code', () => {
+	const post = parsePost(NAME, '# Title\n\n```\n<!--updated 2024-01-01-->\n```\n');
+	assert.equal(post.updated, null);
+	assert.match(post.body, /<!--updated 2024-01-01-->/);
+	assert.doesNotMatch(renderPost(post), /· updated/);
+});
+
+test('rejects invalid update dates', () => {
+	for (const date of ['', 'soon', '2024-02-30', '24-01-01']) {
+		assert.throws(() => parsePost(NAME, `# Title\n<!--updated ${date}-->\n`), /needs a date/);
+	}
+	assert.throws(() => parsePost(NAME, '# Title\n<!--updated 2023-04-30-->\n'), /before the publication date/);
+});

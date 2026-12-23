@@ -1,4 +1,5 @@
 # GitHub Action: repository basename
+<!--updated 2026-12-22-->
 
 #GitHub #actions help you to #automate processes (CI/CD).
 
