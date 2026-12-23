@@ -11,7 +11,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 - Added a search over all posts.
 - Added the publication date below the title of each post.
 - Added the 13 posts of the previous blog, blog.sanifair.xyz.
-- Added the first post "Hello World"; the blog is in British English.
+- Added the opening post "Re: It's Alive" about the move from the previous blog; the blog is in British English.
 - Added the GitHub Pages workflow with custom domain blog.hm1b.de; pull requests are built without deploying.
 - Added automatic merge of green Dependabot pull requests for the submodule and non-major GitHub Actions updates.
 - Added Dependabot for the markdown-pages.js submodule (daily) and GitHub Actions (weekly).
