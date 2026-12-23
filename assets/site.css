@@ -120,7 +120,35 @@ body > header {
 }
 
 /* overrides the pill shape Pico gives to children of [role="search"] */
-form.docs-search > input[type="search"],
-form.docs-search > ul.docs-search-results {
+#docs-search-input,
+#docs-search-results {
     border-radius: 0.4rem;
+}
+
+/* tags */
+
+.mdp-tag {
+    text-decoration: none;
+}
+
+.mdp-tag:hover {
+    text-decoration: underline;
+}
+
+main .mdp-tags ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin: 0 0 var(--pico-spacing);
+    padding: 0;
+}
+
+main .mdp-tags li {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.mdp-tag-count {
+    color: var(--pico-muted-color);
 }

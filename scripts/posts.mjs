@@ -97,12 +97,12 @@ export function renderExcerpts(posts) {
 
 export function renderArchive(posts) {
 	const items = posts.map((post) => `<li>${time(post)} <a href="${post.url}">${escapeHtml(post.title)}</a></li>`);
-	return `# Archive\n\n<ul class="post-list">\n${items.join('\n')}\n</ul>\n`;
+	return `# Archive\n\n{{tags}}\n\n<ul class="post-list">\n${items.join('\n')}\n</ul>\n`;
 }
 
 /**
  * Lists the posts below the archive in menu.json. The search of markdown-pages.js
- * covers the pages of the menu; {{menu:main}} only shows its top level.
+ * and its tags cover the pages of the menu; {{menu:main}} only shows its top level.
  */
 export function addPostsToMenu(menu, posts) {
 	if (!menu.main.some((item) => item.page === 'archive')) {
