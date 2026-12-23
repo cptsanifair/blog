@@ -1,6 +1,6 @@
 {
 	"main": [
-		{ "title": "Home", "href": "/", "search": false },
+		{ "title": "Home", "href": ".", "search": false },
 		{ "title": "Archive", "page": "archive", "search": false },
 		{ "title": "Source", "href": "https://github.com/cptsanifair/blog" }
 	]
